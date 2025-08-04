@@ -101,6 +101,10 @@ if result:
     const id = randomUUID();
     const result: ExecutionResult = {
       ...insertResult,
+      input: insertResult.input || null,
+      output: insertResult.output || null,
+      error: insertResult.error || null,
+      executionTime: insertResult.executionTime || null,
       id,
       createdAt: new Date(),
     };

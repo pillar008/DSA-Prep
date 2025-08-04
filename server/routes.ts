@@ -94,7 +94,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       res.json(result);
     } catch (error) {
-      res.status(500).json({ message: "Code execution failed", error: error.message });
+      res.status(500).json({ message: "Code execution failed", error: error instanceof Error ? error.message : "Unknown error" });
     }
   });
 
