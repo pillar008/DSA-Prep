@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
-import { Trash2, Fan, Plus, CheckCircle, XCircle, Keyboard, Terminal, TestTube } from "lucide-react";
+import { Trash2, Fan, Plus, CheckCircle, XCircle, Keyboard, Terminal, TestTube, FileText } from "lucide-react";
 import { type TestCase } from "@shared/schema";
 
 interface ExecutionPanelProps {
@@ -12,6 +12,8 @@ interface ExecutionPanelProps {
   executionTime: string | null;
   testCases: TestCase[];
   onTestCasesChange: (testCases: TestCase[]) => void;
+  problemStatement: string;
+  onProblemStatementChange: (statement: string) => void;
 }
 
 export function ExecutionPanel({
@@ -21,7 +23,9 @@ export function ExecutionPanel({
   error,
   executionTime,
   testCases,
-  onTestCasesChange
+  onTestCasesChange,
+  problemStatement,
+  onProblemStatementChange
 }: ExecutionPanelProps) {
   const clearInput = () => onInputChange("");
   const clearOutput = () => {}; // This would be handled by parent
@@ -40,6 +44,22 @@ export function ExecutionPanel({
 
   return (
     <div className="w-96 bg-dark-200 flex flex-col">
+      {/* Problem Statement Section */}
+      <div className="border-b border-gray-700">
+        <div className="bg-dark-100 px-4 py-2 border-b border-gray-700 flex items-center gap-2">
+          <FileText className="w-4 h-4 text-gray-400" />
+          <span className="text-sm font-medium">Problem Statement</span>
+        </div>
+        <div className="p-4">
+          <Textarea
+            value={problemStatement}
+            onChange={(e) => onProblemStatementChange(e.target.value)}
+            placeholder="Describe the problem you're solving..."
+            className="w-full h-24 bg-dark-300 border-gray-600 text-sm resize-none focus:border-accent-blue"
+          />
+        </div>
+      </div>
+
       {/* Input Section */}
       <div className="flex-1 border-b border-gray-700">
         <div className="bg-dark-100 px-4 py-2 border-b border-gray-700 flex items-center gap-2">

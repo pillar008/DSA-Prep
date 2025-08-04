@@ -31,6 +31,7 @@ export class MemStorage implements IStorage {
       id: randomUUID(),
       name: "Two Sum",
       language: "python",
+      problemStatement: "Given an array of integers nums and an integer target, return indices of the two numbers such that they add up to target. You may assume that each input would have exactly one solution, and you may not use the same element twice.",
       code: `# Two Sum Problem
 def two_sum(nums, target):
     """
@@ -74,6 +75,7 @@ if result:
     const id = randomUUID();
     const snippet: CodeSnippet = {
       ...insertSnippet,
+      problemStatement: insertSnippet.problemStatement || null,
       id,
       createdAt: new Date(),
     };

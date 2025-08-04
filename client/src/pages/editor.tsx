@@ -19,6 +19,7 @@ export default function Editor() {
   const [executionTime, setExecutionTime] = useState<string | null>(null);
   const [isExecuting, setIsExecuting] = useState(false);
   const [testCases, setTestCases] = useState<TestCase[]>([]);
+  const [problemStatement, setProblemStatement] = useState("");
   const [sessionStartTime] = useState(Date.now());
 
   const { toast } = useToast();
@@ -31,7 +32,7 @@ export default function Editor() {
 
   // Save snippet mutation
   const saveSnippetMutation = useMutation({
-    mutationFn: async (data: { name: string; language: string; code: string }) => {
+    mutationFn: async (data: { name: string; language: string; code: string; problemStatement?: string }) => {
       if (currentSnippetId) {
         return apiRequest("PUT", `/api/snippets/${currentSnippetId}`, data);
       } else {
@@ -89,6 +90,7 @@ export default function Editor() {
     setCurrentCode("");
     setCurrentSnippetId(null);
     setFileName(`solution${getFileExtension(selectedLanguage)}`);
+    setProblemStatement("");
     setOutput("");
     setError(null);
     setExecutionTime(null);
@@ -105,6 +107,7 @@ export default function Editor() {
       name,
       language: selectedLanguage,
       code: currentCode,
+      problemStatement: problemStatement || undefined,
     });
   };
 
@@ -113,6 +116,7 @@ export default function Editor() {
     setCurrentSnippetId(snippet.id);
     setSelectedLanguage(snippet.language as SupportedLanguage);
     setFileName(`${snippet.name}${getFileExtension(snippet.language as SupportedLanguage)}`);
+    setProblemStatement(snippet.problemStatement || "");
     setOutput("");
     setError(null);
     setExecutionTime(null);
@@ -185,6 +189,8 @@ export default function Editor() {
             executionTime={executionTime}
             testCases={testCases}
             onTestCasesChange={setTestCases}
+            problemStatement={problemStatement}
+            onProblemStatementChange={setProblemStatement}
           />
         </div>
       </main>

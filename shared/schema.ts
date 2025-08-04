@@ -8,6 +8,7 @@ export const codeSnippets = pgTable("code_snippets", {
   name: text("name").notNull(),
   language: text("language").notNull(),
   code: text("code").notNull(),
+  problemStatement: text("problem_statement"),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
